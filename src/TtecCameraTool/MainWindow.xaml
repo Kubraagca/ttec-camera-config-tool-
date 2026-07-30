@@ -1,0 +1,345 @@
+<Window x:Class="TtecCameraTool.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Ttec Camera Tool"
+        Width="1280"
+        Height="820"
+        MinWidth="1120"
+        MinHeight="740"
+        WindowStartupLocation="CenterScreen"
+        Background="#F2F0E8">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="170" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Padding="18"
+                Background="#17313F"
+                CornerRadius="24">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock FontSize="28"
+                               FontWeight="SemiBold"
+                               Foreground="#F6F3EB"
+                               Text="Ttec Camera Config Tool" />
+                    <TextBlock Margin="0,6,0,0"
+                               Foreground="#C8D6DC"
+                               Text="Sprint 1: SDK startup, manual discovery list, camera login, basic device info" />
+                </StackPanel>
+
+                <Border Grid.Column="1"
+                        Padding="12,8"
+                        Background="#F4B942"
+                        CornerRadius="16">
+                    <TextBlock FontWeight="Bold"
+                               Foreground="#17313F"
+                               Text="{Binding HeaderStatus}" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1"
+              Margin="0,18,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="420" />
+                <ColumnDefinition Width="18" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Padding="18"
+                    Background="#FBF8F1"
+                    CornerRadius="22">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel>
+                        <TextBlock FontSize="22"
+                                   FontWeight="SemiBold"
+                                   Foreground="#17313F"
+                                   Text="Devices" />
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="#5D6B72"
+                                   Text="SDK discovery dogrulanana kadar beklenen cihaz kaydi elle eklenir." />
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1"
+                              Margin="0,16,0,16"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              IsReadOnly="True"
+                              ItemsSource="{Binding Devices}"
+                              SelectedItem="{Binding SelectedDevice}"
+                              SelectionMode="Single"
+                              HeadersVisibility="Column"
+                              RowHeaderWidth="0"
+                              Background="#FFFDF9"
+                              BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Width="135"
+                                                Binding="{Binding IpAddress}"
+                                                Header="IP" />
+                            <DataGridTextColumn Width="150"
+                                                Binding="{Binding Model}"
+                                                Header="Model" />
+                            <DataGridTextColumn Width="85"
+                                                Binding="{Binding SdkPort}"
+                                                Header="SDK Port" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2">
+                        <WrapPanel Margin="0,0,0,10">
+                            <Button Width="150"
+                                    Height="38"
+                                    Margin="0,0,10,0"
+                                    Click="RefreshDevices_Click"
+                                    Content="Refresh List" />
+                            <Button Width="150"
+                                    Height="38"
+                                    Click="UseExpectedDevice_Click"
+                                    Content="Use Expected Cam" />
+                        </WrapPanel>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Margin="0,0,12,0"
+                                       VerticalAlignment="Center"
+                                       FontWeight="SemiBold"
+                                       Foreground="#17313F"
+                                       Text="Discovery:" />
+                            <TextBlock Grid.Column="1"
+                                       VerticalAlignment="Center"
+                                       Foreground="#5D6B72"
+                                       Text="{Binding DiscoverySummary}" />
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2"
+                    Padding="22"
+                    Background="#FBF8F1"
+                    CornerRadius="22">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock FontSize="22"
+                               FontWeight="SemiBold"
+                               Foreground="#17313F"
+                               Text="Login and Device Info" />
+
+                    <Grid Grid.Row="1"
+                          Margin="0,18,0,22">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Foreground="#17313F" Text="IP" />
+                        <TextBlock Grid.Column="1" Foreground="#17313F" Text="Port" />
+                        <TextBlock Grid.Column="2" Foreground="#17313F" Text="Username" />
+                        <TextBlock Grid.Column="3" Foreground="#17313F" Text="Password" />
+
+                        <TextBox Grid.Row="1"
+                                 Margin="0,6,12,0"
+                                 Padding="10,8"
+                                 Text="{Binding LoginIp, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBox Grid.Row="1"
+                                 Grid.Column="1"
+                                 Margin="0,6,12,0"
+                                 Padding="10,8"
+                                 Text="{Binding LoginPort, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBox Grid.Row="1"
+                                 Grid.Column="2"
+                                 Margin="0,6,12,0"
+                                 Padding="10,8"
+                                 Text="{Binding LoginUsername, UpdateSourceTrigger=PropertyChanged}" />
+                        <PasswordBox Grid.Row="1"
+                                     Grid.Column="3"
+                                     Margin="0,6,12,0"
+                                     Padding="10,8"
+                                     PasswordChanged="PasswordBox_OnPasswordChanged" />
+                        <StackPanel Grid.Row="1"
+                                    Grid.Column="4"
+                                    Orientation="Horizontal"
+                                    HorizontalAlignment="Left">
+                            <Button Width="130"
+                                    Height="38"
+                                    Margin="0,6,10,0"
+                                    Click="Login_Click"
+                                    Content="Login" />
+                            <Button Width="130"
+                                    Height="38"
+                                    Margin="0,6,10,0"
+                                    Click="Logout_Click"
+                                    Content="Logout" />
+                            <Button Width="150"
+                                    Height="38"
+                                    Margin="0,6,0,0"
+                                    Click="ReloadInfo_Click"
+                                    Content="Reload Info" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="18" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Padding="18"
+                                Background="#FFFDF9"
+                                CornerRadius="18">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock FontSize="18"
+                                           FontWeight="SemiBold"
+                                           Foreground="#17313F"
+                                           Text="Camera Snapshot" />
+
+                                <Grid Grid.Row="1"
+                                      Margin="0,16,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="200" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Foreground="#5D6B72" Text="Model" />
+                                    <TextBlock Grid.Column="1" FontWeight="SemiBold" Foreground="#17313F" Text="{Binding DeviceInfo.Model}" />
+                                    <TextBlock Grid.Row="1" Foreground="#5D6B72" Text="Serial / Product ID" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" FontWeight="SemiBold" Foreground="#17313F" Text="{Binding DeviceInfo.SerialNumber}" />
+                                    <TextBlock Grid.Row="2" Foreground="#5D6B72" Text="MAC" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1" FontWeight="SemiBold" Foreground="#17313F" Text="{Binding DeviceInfo.MacAddress}" />
+                                    <TextBlock Grid.Row="3" Foreground="#5D6B72" Text="SDK Port" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1" FontWeight="SemiBold" Foreground="#17313F" Text="{Binding DeviceInfo.SdkPort}" />
+                                    <TextBlock Grid.Row="4" Foreground="#5D6B72" Text="HTTP Port" />
+                                    <TextBlock Grid.Row="4" Grid.Column="1" FontWeight="SemiBold" Foreground="#17313F" Text="{Binding DeviceInfo.HttpPort}" />
+                                    <TextBlock Grid.Row="5" Foreground="#5D6B72" Text="Channel Count" />
+                                    <TextBlock Grid.Row="5" Grid.Column="1" FontWeight="SemiBold" Foreground="#17313F" Text="{Binding DeviceInfo.ChannelCount}" />
+                                    <TextBlock Grid.Row="6" Foreground="#5D6B72" Text="Login Status" />
+                                    <TextBlock Grid.Row="6" Grid.Column="1" FontWeight="SemiBold" Foreground="#17313F" Text="{Binding DeviceInfo.LoginStatusText}" />
+                                    <TextBlock Grid.Row="7" Foreground="#5D6B72" Text="Firmware" />
+                                    <TextBlock Grid.Row="7" Grid.Column="1" FontWeight="SemiBold" Foreground="#17313F" Text="{Binding DeviceInfo.FirmwareVersion}" />
+                                    <TextBlock Grid.Row="8" Foreground="#5D6B72" Text="Connection" />
+                                    <TextBlock Grid.Row="8" Grid.Column="1" FontWeight="SemiBold" Foreground="#17313F" Text="{Binding DeviceInfo.ConnectionSummary}" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="2"
+                                Padding="18"
+                                Background="#FFFDF9"
+                                CornerRadius="18">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock FontSize="18"
+                                           FontWeight="SemiBold"
+                                           Foreground="#17313F"
+                                           Text="Network Config Sprint Notes" />
+
+                                <StackPanel Grid.Row="1"
+                                            Margin="0,16,0,0">
+                                    <TextBlock Foreground="#17313F" Text="DHCP / IP / DNS / Gateway yazma servisi iskeleti hazir." />
+                                    <TextBlock Margin="0,8,0,0" Foreground="#5D6B72" Text="SDK discovery fonksiyonu demo kodundan dogrulanmadan otomatik arama production mantigina alinmadi." />
+                                    <TextBlock Margin="0,8,0,0" Foreground="#5D6B72" Text="IP degisikligi sonrasi yeniden login akisina uygun servis noktasi olusturuldu." />
+                                    <TextBlock Margin="0,8,0,0" Foreground="#5D6B72" Text="PreviewService bu sprintte placeholder; once config ve login stabil hale getirilecek." />
+                                </StackPanel>
+
+                                <Border Grid.Row="2"
+                                        Margin="0,18,0,0"
+                                        Padding="12"
+                                        Background="#F2F0E8"
+                                        CornerRadius="14">
+                                    <TextBlock Foreground="#17313F"
+                                               TextWrapping="Wrap"
+                                               Text="{Binding SessionSummary}" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2"
+                Padding="18"
+                Background="#1F2B2F"
+                CornerRadius="22">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock FontSize="18"
+                           FontWeight="SemiBold"
+                           Foreground="#F6F3EB"
+                           Text="Log" />
+
+                <TextBox Grid.Row="1"
+                         Margin="0,14,0,0"
+                         FontFamily="Consolas"
+                         Foreground="#D9E5E8"
+                         Background="#24363C"
+                         BorderThickness="0"
+                         IsReadOnly="True"
+                         Text="{Binding LogText}"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         AcceptsReturn="True" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
